@@ -1,0 +1,336 @@
+body{
+  background-color: black;
+  color: beige;
+}
+
+
+/* Base styles (desktop / larger screens) */
+body,html {
+	margin:0;
+	padding:0;
+	scroll-behavior:smooth;
+	text-align:center;
+	overflow-x:hidden;
+	text-align:center;
+	user-select:none;
+}
+html {
+	scroll-snap-type:y mandatory;
+	scroll-behavior:smooth;
+}
+/* ##################################################################### */
+
+
+/* Nav Bar - Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 55px;
+  background-color: #102044;
+	border-bottom:2px solid #656f8a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+nav {
+	gap:100px;
+	display:flex;
+}
+nav a {
+	text-decoration:none;
+	color:bisque;
+	font-size:23px;
+	text-decoration:none;
+	font-size:23px;
+	opacity:0.5;
+	/* make all links less bright */
+  transition:opacity 0.3s ease;
+}
+nav a:hover {
+	opacity:0.8;
+}
+/* ##################################################################### */
+.panel {
+	position:absolute;
+	top:55px;
+	/* just below header */
+  left:0;
+	right:0;
+	bottom:0;
+	opacity:0;
+	pointer-events:none;
+	transition:opacity 0.5s ease;
+	overflow-y:auto;
+}
+.panel:target {
+	opacity:1;
+	pointer-events:auto;
+}
+#home:target ~ header nav a[href="#home"],#anjali:target ~ header nav a[href="#anjali"],#victoria:target ~ header nav a[href="#victoria"] {
+	font-weight:bold;
+	font-size:20px;
+	transform:scale(1.5);
+	transition:transform 0.2s ease;
+	opacity:1;
+}
+html:has(#anjali:target) header {
+	background-color:#102044;
+	color:wheat;
+}
+html:has(#anjali:target) header nav a {
+	color:wheat;
+}
+img {
+	height:350px;
+	width:350px;
+}
+a {
+	text-decoration:none;
+	color:inherit;
+}
+/* ##################################################################### */
+
+/* Wrappings */
+.card {
+	display:inline-block;
+	/* shrink-wrap around its contents */
+  background:transparent;
+	/* semi-transparent for blur effect */
+  backdrop-filter:blur(10px);
+	padding:10px;
+	/* space around the image */
+  border-radius:12px;
+	/* rounded corners */
+}
+.card img {
+	display:block;
+	/* removes inline spacing */
+  max-width:100%;
+	/* keeps it responsive */
+  border-radius:8px;
+	/* optional:round the image itself */
+}
+.card-link {
+	display:inline-block;
+	position:fixed;
+	top:50%;
+	left:50%;
+	transform:translate(-50%,-50%);
+	text-decoration:none;
+	color:inherit;
+}
+.card-link .case {
+	transition:background-color 0.3s ease,color 0.3s ease;
+}
+.card-link:hover .case {
+	background-color:coral;
+	color:antiquewhite;
+}
+.card-link:hover .case h1 {
+	color:antiquewhite;
+}
+.case {
+	height:220px;
+	width:220px;
+	background:transparent;
+	backdrop-filter:blur(12px);
+	border:1px solid wheat;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	border-radius:100%;
+	padding:0;
+}
+.case h1 {
+	font-size:36px;
+	font-weight:bold;
+	color:beige;
+}
+/* ##################################################################### */
+
+/* Home */
+#home:target ~ header nav a[href="#home"] {
+	position:fixed;
+	left:15%;
+	color:wheat;
+}
+#home:target ~ header {
+	background-color:#102044;
+	color:wheat;
+	border-bottom:2px solid #656f8a;
+}
+.home-bg {
+	position:absolute;
+	inset:0;
+	background:url("FOCUS.jpg");
+	background-position:center;
+	background-size:cover;
+	background-repeat:no-repeat;
+	filter:blur(8px);
+	z-index:0;
+}
+.home-bg,.victoria-bg {
+	background-color:#000;
+	/* or a subtle color */
+}
+.case3 {
+  position: fixed; /* instead of relative */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 220px;
+  width: 220px;
+  border: 1px solid wheat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  background: url("FOCUS.jpg") no-repeat center/cover;
+}
+
+.home {
+	position:fixed;
+	left:15%;
+}
+/* Anjali - Jali */
+#jali {
+	background-color:#0f172a;
+	text-decoration:none;
+}
+/* Highlight nav link when jali is active */
+#jali:target ~ header nav a[href="#anjali"] {
+	font-weight:bold;
+	font-size:20px;
+	transform:scale(1.5);
+	transition:transform 0.3s ease;
+	opacity:1;
+	color:wheat;
+}
+/* Change header/nav colors when jali is active */
+html:has(#jali:target) header {
+	background-color:#102044;
+	color:wheat;
+}
+html:has(#jali:target) header nav a {
+	color:wheat;
+}
+#jali {
+	background-color:rgb(4,49,85);
+}
+#anjali {
+	background:url("download\ \(19\).jpg");
+	background-repeat:no-repeat;
+	background-size:cover;
+	background-position:center;
+}
+html:has(#anjali:target) header {
+	background-color:rgb(235,59,147);
+	border-bottom:2px solid wheat;
+}
+/* ##################################################################### */
+
+/* Victoria */
+#vic img {
+	height:290px;
+	width:290px;
+}
+#vic {
+	background:url("3D\ обои\ на\ iOS\ 26\ 🌸.jpg");
+}
+html:has(#vic:target) header {
+	background-color:rgb(189,20,104);
+	border-bottom:2px solid hotpink;
+}
+html:has(#vic:target) header nav a {
+	color:white;
+}
+#vic:target ~ header nav a[href="#victoria"] {
+	font-weight:bold;
+	font-size:20px;
+	transform:scale(1.5);
+	transition:transform 0.3s ease;
+	opacity:1;
+	color:wheat;
+}
+/* blurred background layer */
+.victoria-bg {
+	position:absolute;
+	inset:0;
+	background:url("download (18).jpg");
+	background-position:center;
+	background-size:cover;
+	background-repeat:no-repeat;
+	filter:blur(4px);
+	z-index:0;
+}
+html:has(#victoria:target) header nav a {
+	color:orangered;
+}
+html:has(#victoria:target) header {
+	background-color:rgb(238,238,65);
+	border-bottom:2px solid orangered;
+}
+/* clear button layer */
+.case2 {
+	position:relative;
+	z-index:1;
+	/* sits above the blurred background */
+  height:220px;
+	width:220px;
+	border:1px solid wheat;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	border-radius:100%;
+	background:url("download (18).jpg") no-repeat center/cover;
+	/* unblurred copy */
+}
+.case2 h1 {
+	font-size:36px;
+	font-weight:bold;
+	color:beige;
+}
+
+/* For tablets and smaller laptops */
+@media (max-width: 1024px) {
+  nav {
+    gap: 50px; /* reduce spacing */
+  }
+  nav a {
+    font-size: 18px;
+  }
+  .case, .case2, .case3 {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* For mobile phones */
+@media (max-width: 600px) {
+  header {
+    height: 45px;
+  }
+  nav {
+    gap: 20px;
+    flex-wrap: wrap; /* allow wrapping if needed */
+  }
+  nav a {
+    font-size: 16px;
+    opacity: 1; /* make links more readable */
+  }
+  .case, .case2, .case3 {
+    width: 140px;
+    height: 140px;
+  }
+  img {
+    width: 90%;
+    height: auto; /* keep images proportional */
+  }
+}
+
+
+
